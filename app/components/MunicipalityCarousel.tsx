@@ -1,0 +1,91 @@
+"use client";
+
+import { useState } from "react";
+import { municipalities } from "@/data/municipalities";
+import Link from "next/link";
+
+export default function MunicipalityCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const activeMunicipality = municipalities[activeIndex];
+
+  const handleNext = () => {
+    setActiveIndex((currentIndex) =>
+      (currentIndex + 1) % municipalities.length
+    );
+  };
+
+  const handlePrevious = () => {
+    setActiveIndex((currentIndex) =>
+      (currentIndex - 1 + municipalities.length) % municipalities.length
+    );
+  };
+
+  return (
+    <section className="w-full pb-12">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold">
+            Explore os municípios da Bahia
+          </h2>
+
+          <p className="mt-2 text-gray-500">
+            Descubra informações detalhadas sobre cada município,
+            incluindo dados demográficos, econômicos e culturais.
+          </p>
+        </div>
+
+        <div className="relative overflow-hidden rounded-2xl">
+          <div className="relative h-100">
+
+            <img
+              src={activeMunicipality.image}
+              alt={activeMunicipality.name}
+              className="h-full w-full object-cover"
+            />
+
+            <div className="absolute inset-0 bg-black/75 pointer-events-none" />
+
+            <button
+              onClick={handlePrevious}
+              aria-label="Município anterior"
+              className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full p-4 text-white opacity-80 shadow-lg transition hover:text-yellow-400 hover:opacity-100 cursor-pointer"
+            >
+              <span className="material-symbols-outlined">
+                arrow_back
+              </span>
+            </button>
+
+            <button
+              onClick={handleNext}
+              aria-label="Próximo município"
+              className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full p-4 text-white opacity-80 shadow-lg transition hover:text-yellow-400 hover:opacity-100 cursor-pointer"
+            >
+              <span className="material-symbols-outlined">
+                arrow_forward
+              </span>
+            </button>
+
+            <div className="absolute bottom-0 left-0 z-10 p-8 text-white">
+              <h3 className="text-4xl font-bold">
+                {activeMunicipality.name}
+              </h3>
+
+              <p className="mt-3 max-w-lg">
+                {activeMunicipality.description}
+              </p>
+
+              <Link
+                href={`/municipios/${activeMunicipality.slug}`}
+                className="mt-6 inline-block rounded bg-white px-3 py-2 text-black transition duration-300 hover:bg-gray-300"
+              >
+                Explore este município
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
