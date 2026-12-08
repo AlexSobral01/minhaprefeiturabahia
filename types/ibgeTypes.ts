@@ -1,4 +1,4 @@
-export type ibgeTypes = {
+export type IbgeTypes = {
     id: number;
     nome: string;
     microrregiao: {
