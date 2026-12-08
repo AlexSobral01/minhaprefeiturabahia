@@ -1,0 +1,24 @@
+export type ibgeTypes = {
+    id: number;
+    nome: string;
+    microrregiao: {
+        id: number;
+        nome: string;
+        mesorregiao: {
+            id: number;
+            nome: string;
+            UF: UFType;
+        }
+    }
+}
+
+type UFType = {
+    id: number;
+    sigla: string;
+    nome: string;
+    regiao: {
+        id: number;
+        sigla: string;
+        nome: string;
+    }
+}
