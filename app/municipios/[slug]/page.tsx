@@ -1,14 +1,13 @@
 export const instant = false;
 
 import { municipalities } from "@/data/municipalities";
-import { getSiconfiData } from "@/services/finance/siconfi";
+import { getSiconfiData, getSiconfiRevenueData } from "@/services/finance/siconfi";
 import { getEstimatedPopulation } from "@/services/population/getEstimatedPopulation";
 import { getPopulationCensus2022, getPopulationHistory } from "@/services/population/getPopulationHistory";
 import { getMunicipality } from "@/services/population/ibge";
 import { EstimatedPopulation } from "@/types/extimativePopulation";
 import { IbgeTypes } from "@/types/ibgeTypes";
 import { PopulationHistoryType } from "@/types/populationHistoryType";
-import { SiconfiRevenueType } from "@/types/siconfi";
 import { formatPopulationHistory } from "@/util/formatPopulationHistory";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,6 +27,7 @@ const MunicipalityPage = async ({ params }: MunicipalityPageProps) => {
         notFound();
     }
 
+
     const ibgeResponse: IbgeTypes = await getMunicipality(municipality?.ibgeCode);
     const populationResponse: EstimatedPopulation[] = await getEstimatedPopulation(municipality.ibgeCode);
     const population = populationResponse[0].resultados[0].series[0].serie;
@@ -39,23 +39,32 @@ const MunicipalityPage = async ({ params }: MunicipalityPageProps) => {
 
     const formattedPopulationHistory = formatPopulationHistory(populationHistory, population2022);
     const data = await getSiconfiData({
-    municipalityCode: Number(municipality.ibgeCode),
-    year: 2025,
-    period: 6,
-    annex: "RREO-Anexo 02"
-});
+        municipalityCode: Number(municipality.ibgeCode),
+        year: 2025,
+        period: 6,
+        annex: "RREO-Anexo 02"
+    });
 
-const totalExpenses = data.find(
-    (item) => item.conta === "TOTAL (III) = (I + II)"
-)?.valor ?? 0;
+    const totalExpenses = data.find(
+        (item) => item.conta === "TOTAL (III) = (I + II)"
+    )?.valor ?? 0;
 
-    const value = 5876.67
     const formatCurrency = (value: number) => {
     return new Intl.NumberFormat("pt-BR", {
         style: "currency",
         currency: "BRL",
     }).format(value);
 };
+
+    const revenueData = await getSiconfiRevenueData({
+    municipalityCode: Number(municipality.ibgeCode),
+    year: 2025,
+    period: 6
+    });
+    
+    const totalRevenue = revenueData.find(
+    (item) => item.conta === "TOTAL DAS RECEITAS (V) = (III + IV)"
+    )?.valor ?? 0;
 
     return (
         <main className="mx-6 mt-20 mb-12 md:mx-10 lg:mx-auto lg:max-w-6xl">
@@ -217,11 +226,11 @@ const totalExpenses = data.find(
                         </div>
 
                         <p className="text-2xl font-bold text-[#16866A] dark:text-[#5DD6AE]">
-                            Em integração
+                            {formatCurrency(totalRevenue)}
                         </p>
 
                         <p className="mt-2 text-sm text-gray-500 dark:text-[#B0C0D5]">
-                            Os dados de arrecadação serão apresentados aqui.
+                            Total de receitas arrecadadas pelo município no período.
                         </p>
                     </div>
 

@@ -38,3 +38,39 @@ const formattedExpenses: SiconfiAccountType[] = expenses.map((item) => ({
 return formattedExpenses;
 
 }
+
+export const getSiconfiRevenueData = async ({
+    municipalityCode,
+    year,
+    period
+}: {
+    municipalityCode: number;
+    year: number;
+    period: number;
+}): Promise<SiconfiAccountType[]> => {
+
+    const params = new URLSearchParams({
+        an_exercicio: String(year),
+        nr_periodo: String(period),
+        co_tipo_demonstrativo: "RREO",
+        no_anexo: "RREO-Anexo 01",
+        co_esfera: "M",
+        id_ente: String(municipalityCode),
+    });
+
+    const url = `https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?${params}`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`Error SICONFI: ${response.status}`);
+    }
+
+    const data: SiconfiResponseType = await response.json();
+
+    return data.items
+        .filter((item) => item.coluna === "Até o Bimestre (c)")
+        .map((item) => ({
+            conta: item.conta,
+            valor: item.valor
+        }));
+};
