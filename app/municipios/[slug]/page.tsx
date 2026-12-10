@@ -1,12 +1,14 @@
 export const instant = false;
 
 import { municipalities } from "@/data/municipalities";
-import { getEstimatedPopulation } from "@/services/getEstimatedPopulation";
-import { getPopulationCensus2022, getPopulationHistory } from "@/services/getPopulationHistory";
-import { getMunicipality } from "@/services/ibge";
+import { getSiconfiData } from "@/services/finance/siconfi";
+import { getEstimatedPopulation } from "@/services/population/getEstimatedPopulation";
+import { getPopulationCensus2022, getPopulationHistory } from "@/services/population/getPopulationHistory";
+import { getMunicipality } from "@/services/population/ibge";
 import { EstimatedPopulation } from "@/types/extimativePopulation";
 import { IbgeTypes } from "@/types/ibgeTypes";
 import { PopulationHistoryType } from "@/types/populationHistoryType";
+import { SiconfiRevenueType } from "@/types/siconfi";
 import { formatPopulationHistory } from "@/util/formatPopulationHistory";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,8 +38,25 @@ const MunicipalityPage = async ({ params }: MunicipalityPageProps) => {
     const population2022: PopulationHistoryType[] = await getPopulationCensus2022(municipality.ibgeCode);
 
     const formattedPopulationHistory = formatPopulationHistory(populationHistory, population2022);
+    const data = await getSiconfiData({
+    municipalityCode: Number(municipality.ibgeCode),
+    year: 2025,
+    period: 6,
+    annex: "RREO-Anexo 02"
+});
 
-    
+const totalExpenses = data.find(
+    (item) => item.conta === "TOTAL (III) = (I + II)"
+)?.valor ?? 0;
+
+    const value = 5876.67
+    const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+    }).format(value);
+};
+
     return (
         <main className="mx-6 mt-20 mb-12 md:mx-10 lg:mx-auto lg:max-w-6xl">
 
@@ -166,6 +185,141 @@ const MunicipalityPage = async ({ params }: MunicipalityPageProps) => {
                     Dados populacionais obtidos por meio do SIDRA.
                 </p>
             </div>
+            
+            <section className="mt-10">
+                <div className="mb-5">
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-[#F0F4FA]">
+                        Receitas e despesas
+                    </h2>
+                    <p className="mt-1 text-sm text-gray-500 dark:text-[#B0C0D5]">
+                        Acompanhe quanto dinheiro entrou e quanto foi gasto pelo município.
+                    </p>
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-2">
+
+                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-[#354B65] dark:bg-[#1C2D45]">
+                        <div className="mb-4 flex items-center gap-3">
+                            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#16866A]/10 text-[#16866A] dark:bg-[#16866A]/20 dark:text-[#5DD6AE]">
+                                <span className="material-symbols-outlined">
+                                    trending_up
+                                </span>
+                            </span>
+
+                            <div>
+                                <h3 className="font-semibold text-gray-900 dark:text-[#F0F4FA]">
+                                    Dinheiro recebido
+                                </h3>
+                                <p className="text-xs text-gray-500 dark:text-[#B0C0D5]">
+                                    Receitas arrecadadas
+                                </p>
+                            </div>
+                        </div>
+
+                        <p className="text-2xl font-bold text-[#16866A] dark:text-[#5DD6AE]">
+                            Em integração
+                        </p>
+
+                        <p className="mt-2 text-sm text-gray-500 dark:text-[#B0C0D5]">
+                            Os dados de arrecadação serão apresentados aqui.
+                        </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-[#354B65] dark:bg-[#1C2D45]">
+                        <div className="mb-4 flex items-center gap-3">
+                            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                                <span className="material-symbols-outlined">
+                                    trending_down
+                                </span>
+                            </span>
+
+                            <div>
+                                <h3 className="font-semibold text-gray-900 dark:text-[#F0F4FA]">
+                                    Dinheiro gasto
+                                </h3>
+                                <p className="text-xs text-gray-500 dark:text-[#B0C0D5]">
+                                    Despesas liquidadas
+                                </p>
+                            </div>
+                        </div>
+
+                        <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+                            {formatCurrency(totalExpenses)}
+                        </p>
+
+                        <p className="mt-2 text-sm text-gray-500 dark:text-[#B0C0D5]">
+                            Até o 6º bimestre de 2025.
+                        </p>
+                    </div>
+                </div>
+
+                <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-[#354B65] dark:bg-[#1C2D45]">
+                    <h3 className="mb-2 font-semibold text-gray-900 dark:text-[#F0F4FA]">
+                        Onde o dinheiro foi gasto?
+                    </h3>
+
+                    <p className="mb-4 text-sm text-gray-500 dark:text-[#B0C0D5]">
+                        Veja como as despesas do município estão distribuídas
+                        entre as diferentes áreas de atuação.
+                    </p>
+
+                    <div className="divide-y divide-gray-100 dark:divide-[#354B65]">
+                        {data
+                            .filter((item) =>
+                                [
+                                    "Legislativa",
+                                    "Judiciária",
+                                    "Administração",
+                                    "Segurança Pública",
+                                    "Assistência Social",
+                                    "Previdência Social",
+                                    "Saúde",
+                                    "Trabalho",
+                                    "Educação",
+                                    "Cultura",
+                                    "Urbanismo",
+                                    "Habitação",
+                                    "Saneamento",
+                                    "Gestão Ambiental",
+                                    "Ciência e Tecnologia",
+                                    "Agricultura",
+                                    "Organização Agrária",
+                                    "Indústria",
+                                    "Comércio e Serviços",
+                                    "Comunicações",
+                                    "Energia",
+                                    "Transporte",
+                                    "Desporto e Lazer",
+                                    "Encargos Especiais"
+                                ].includes(item.conta)
+                            )
+                            .map((item) => (
+                                <div
+                                    key={item.conta}
+                                    className="flex items-center justify-between gap-3 py-4"
+                                >
+                                    <span className="font-medium text-gray-800 dark:text-[#F0F4FA]">
+                                        {item.conta}
+                                    </span>
+
+                                    <span className="shrink-0 font-semibold tabular-nums text-gray-700 dark:text-[#B0C0D5]">
+                                        {formatCurrency(item.valor)}
+                                    </span>
+                                </div>
+                            ))}
+                    </div>
+                </div>
+
+                <div className="mt-4 flex items-start gap-2 text-xs text-gray-500 dark:text-[#B0C0D5]">
+                    <span className="material-symbols-outlined text-base">
+                        info
+                    </span>
+                    <p>
+                        Fonte: Secretaria do Tesouro Nacional (SICONFI).
+                        Despesas apresentadas conforme os dados oficiais disponíveis.
+                    </p>
+                </div>
+            </section>
 
         </main>
     );

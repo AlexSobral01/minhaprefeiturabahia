@@ -1,5 +1,5 @@
-
 import { getSidraData } from "./sidra";
+
 
 export async function getEstimatedPopulation(code: string) {
   return getSidraData(
