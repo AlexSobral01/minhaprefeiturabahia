@@ -43,7 +43,7 @@ export default function Home() {
         </div>
       </section>
       <section className="bg-[#FFFFFF] dark:bg-[#1C2D45] p-6 rounded-lg shadow-md my-12">
-        <h2 className="text-xl font-bold mb-4">Conheça sua região</h2>
+        <h2 className="text-xl font-bold">Conheça sua região</h2>
         <p className="mb-4 text-gray-400">Informação, dados e transparência para entender melhor seu município.</p>
         <button className="bg-[#267A68] text-white hover:bg-[#236b5b] duration-300 ease-in-out py-2 px-2 rounded flex items-center gap-2 cursor-pointer">
           Conhecer municípios
