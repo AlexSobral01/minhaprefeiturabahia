@@ -23,13 +23,13 @@ export default function MunicipalityCarousel() {
 
   return (
     <section className="w-full pb-12">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto">
         <div className="mb-8">
           <h2 className="text-2xl font-bold">
             Explore os municípios da Bahia
           </h2>
 
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-gray-400">
             Descubra informações detalhadas sobre cada município,
             incluindo dados demográficos, econômicos e culturais.
           </p>
@@ -49,7 +49,7 @@ export default function MunicipalityCarousel() {
             <button
               onClick={handlePrevious}
               aria-label="Município anterior"
-              className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full p-4 text-white opacity-80 shadow-lg transition hover:text-yellow-400 hover:opacity-100 cursor-pointer"
+              className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full p-4 text-gray-400 opacity-80 shadow-lg transition hover:text-yellow-400 hover:opacity-100 cursor-pointer"
             >
               <span className="material-symbols-outlined">
                 arrow_back
@@ -59,7 +59,7 @@ export default function MunicipalityCarousel() {
             <button
               onClick={handleNext}
               aria-label="Próximo município"
-              className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full p-4 text-white opacity-80 shadow-lg transition hover:text-yellow-400 hover:opacity-100 cursor-pointer"
+              className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full p-4 text-gray-400 opacity-80 shadow-lg transition hover:text-yellow-400 hover:opacity-100 cursor-pointer"
             >
               <span className="material-symbols-outlined">
                 arrow_forward
@@ -67,17 +67,17 @@ export default function MunicipalityCarousel() {
             </button>
 
             <div className="absolute bottom-0 left-0 z-10 p-8 text-white">
-              <h3 className="text-4xl font-bold">
+              <h3 className="text-3xl font-bold">
                 {activeMunicipality.name}
               </h3>
 
-              <p className="mt-3 max-w-lg">
+              <p className="mt-3 text-gray-400 max-w-lg">
                 {activeMunicipality.description}
               </p>
 
               <Link
                 href={`/municipios/${activeMunicipality.slug}`}
-                className="mt-6 inline-block rounded bg-white px-3 py-2 text-black transition duration-300 hover:bg-gray-300"
+                className="mt-6 inline-block rounded bg-[#267A68] px-3 py-2 text-white transition duration-300 hover:bg-[#236b5b]"
               >
                 Explore este município
               </Link>
