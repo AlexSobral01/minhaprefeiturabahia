@@ -22,7 +22,7 @@ export default function MunicipalityCarousel() {
   };
 
   return (
-    <section className="w-full pb-12">
+    <section className="bg-[#FFFFFF] dark:bg-[#1C2D45] p-4 mb-12 rounded-lg shadow-md">
       <div className="mx-auto">
         <div className="mb-8">
           <h2 className="text-2xl font-bold">
