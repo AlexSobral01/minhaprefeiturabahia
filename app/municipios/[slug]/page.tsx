@@ -1,5 +1,6 @@
 export const instant = false;
 
+import { ManagementComparison } from "@/app/components/managent-comparison";
 import { municipalities } from "@/data/municipalities";
 import { getSiconfiData, getSiconfiRevenueData } from "@/services/finance/siconfi";
 import { getEstimatedPopulation } from "@/services/population/getEstimatedPopulation";
@@ -23,10 +24,9 @@ const MunicipalityPage = async ({ params }: MunicipalityPageProps) => {
     const { slug } = await params;
 
     const municipality = municipalities.find((item) => item.slug === slug)
-    if (!municipality) {
-        notFound();
-    }
-
+        if (!municipality) {
+            notFound();
+        }
 
     const ibgeResponse: IbgeTypes = await getMunicipality(municipality?.ibgeCode);
     const populationResponse: EstimatedPopulation[] = await getEstimatedPopulation(municipality.ibgeCode);
@@ -329,6 +329,8 @@ const MunicipalityPage = async ({ params }: MunicipalityPageProps) => {
                     </p>
                 </div>
             </section>
+
+            <ManagementComparison />
 
         </main>
     );

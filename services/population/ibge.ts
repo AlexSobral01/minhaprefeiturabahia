@@ -10,8 +10,17 @@ export async function getMunicipality(code: string) {
   );
 
   if (!response.ok) {
-    throw new Error("Failed to fetch municipality");
-  }
+  const error = await response.text();
 
-  return await response.json();
+  console.error("SIDRA ERROR:", {
+    status: response.status,
+    statusText: response.statusText,
+    url: URL.toString(),
+    response: error.slice(0, 500),
+  });
+
+  throw new Error(`SIDRA HTTP ${response.status}`);
+}
+
+  return response.json();
 }
