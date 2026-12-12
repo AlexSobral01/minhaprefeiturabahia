@@ -1,3 +1,5 @@
+import { Indicator } from "./governanmentType";
+
 export function IndicatorCard({ indicator }: { indicator: Indicator }) {
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-[#1C2D45] md:p-6">
