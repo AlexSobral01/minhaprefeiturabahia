@@ -1,9 +1,17 @@
+
 import { ManagementCard } from "./ManagementCard";
-import { indicators } from "./exampleIndicatorsData";
+import { getIndicators } from "./exampleIndicatorsData";
 import { IndicatorCard } from "./IndicatorCard";
 
-export const ManagementComparison = () => {
-    
+type ManagementComparisonProps = {
+  municipalityId: number;
+};
+
+export const ManagementComparison = ({
+  municipalityId,
+}: ManagementComparisonProps) => {
+  const indicators = getIndicators(municipalityId);
+
   return (
     <section className="mt-12">
       <header className="mb-6 flex items-start gap-4">
@@ -49,14 +57,18 @@ export const ManagementComparison = () => {
       </aside>
 
       <div className="mt-4 flex items-start gap-2 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
-        <span className="material-symbols-outlined text-base" aria-hidden="true">
+        <span
+          className="material-symbols-outlined text-base"
+          aria-hidden="true"
+        >
           info
         </span>
         <p>
-          Exemplo visual: todos os valores e percentuais desta seção são
-          fictícios e serão substituídos por dados oficiais na implementação.
+          Os valores de Educação representam a média aritmética dos resultados
+          oficiais do IDEB da rede municipal, considerando Anos Iniciais e
+          Anos Finais. Fonte: INEP.
         </p>
       </div>
     </section>
   );
-}
+};

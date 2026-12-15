@@ -330,7 +330,7 @@ const MunicipalityPage = async ({ params }: MunicipalityPageProps) => {
                 </div>
             </section>
 
-            <ManagementComparison />
+            <ManagementComparison municipalityId={municipality.id} />
 
         </main>
     );

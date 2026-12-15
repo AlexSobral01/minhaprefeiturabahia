@@ -1,45 +1,41 @@
 
-export type IdebResultType = {
-  year: number;
-  score: number;
-};
 
 export type IdebDataType = {
   municipalityId: number;
-  initialYears: IdebResultType[];
-  finalYears: IdebResultType[];
+  municipalityName: string;
+  previousManagement: number;
+  currentManagement: number;
 };
 
 export const idebData: IdebDataType[] = [
   {
-    municipalityId: 1, // Jacaraci
-    initialYears: [
-      { year: 2023, score: 7.3 },
-      { year: 2025, score: 7.5 },
-    ],
-    finalYears: [
-      { year: 2023, score: 5.5 },
-      { year: 2025, score: 6.0 },
-    ],
+    municipalityId: 1,
+    municipalityName: "Jacarací",
+    previousManagement: 6.58,
+    currentManagement: 6.75,
   },
   {
     municipalityId: 2,
-    initialYears: [],
-    finalYears: [],
+    municipalityName: "licínio de almeida",
+    previousManagement: 0,
+    currentManagement: 0,
   },
   {
     municipalityId: 3,
-    initialYears: [],
-    finalYears: [],
+    municipalityName: "mortugaba",
+    previousManagement: 0,
+    currentManagement: 0,
   },
   {
     municipalityId: 4,
-    initialYears: [],
-    finalYears: [],
+    municipalityName: "caculé",
+    previousManagement: 0,
+    currentManagement: 0,
   },
   {
     municipalityId: 5,
-    initialYears: [],
-    finalYears: [],
+    municipalityName: "condeúba",
+    previousManagement: 0,
+    currentManagement: 0,
   },
 ];
