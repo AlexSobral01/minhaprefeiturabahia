@@ -1,6 +1,6 @@
 
 import { ManagementCard } from "./ManagementCard";
-import { getIndicators } from "./exampleIndicatorsData";
+import { getIndicators } from "./indicatorData";
 import { IndicatorCard } from "./IndicatorCard";
 
 type ManagementComparisonProps = {
@@ -20,8 +20,7 @@ export const ManagementComparison = ({
             Comparativo de Gestões
           </h2>
           <p className="mt-1 max-w-3xl text-sm text-slate-600 dark:text-slate-300 md:text-base">
-            Veja como evoluíram os principais indicadores do município entre
-            as duas últimas administrações.
+            Compare os indicadores municipais e acompanhe os resultados registrados durante as duas últimas gestões. Consulte dados como IDEB, cobertura da atenção básica, abastecimento de água, investimentos em obras públicas e outros indicadores importantes para entender a evolução do município e fiscalizar a administração pública.
           </p>
         </div>
       </header>
@@ -52,6 +51,11 @@ export const ManagementComparison = ({
             A comparação entre os períodos permite visualizar a evolução dos
             indicadores municipais e acompanhar as mudanças registradas em
             cada área.
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Para chegar a esse resultado, somamos as notas do IDEB dos primeiros
+            anos escolares e dos anos finais escolares e calculamos a média
+            com os resultados disponíveis em cada gestão.
           </p>
         </div>
       </aside>

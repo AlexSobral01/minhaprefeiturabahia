@@ -17,25 +17,25 @@ export const idebData: IdebDataType[] = [
   {
     municipalityId: 2,
     municipalityName: "licínio de almeida",
-    previousManagement: 0,
-    currentManagement: 0,
+    previousManagement: 6.88,
+    currentManagement: 7.25,
   },
   {
     municipalityId: 3,
     municipalityName: "mortugaba",
-    previousManagement: 0,
-    currentManagement: 0,
+    previousManagement: 5.83,
+    currentManagement: 6.50,
   },
   {
     municipalityId: 4,
     municipalityName: "caculé",
-    previousManagement: 0,
-    currentManagement: 0,
+    previousManagement: 5.50,
+    currentManagement: 5.45,
   },
   {
     municipalityId: 5,
     municipalityName: "condeúba",
-    previousManagement: 0,
-    currentManagement: 0,
+    previousManagement: 5.08,
+    currentManagement: 5.30,
   },
 ];

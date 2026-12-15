@@ -1,6 +1,19 @@
 import { Indicator } from "./governanmentType";
 
 export function IndicatorCard({ indicator }: { indicator: Indicator }) {
+  const previous = Number(indicator.previousValue.replace(",", "."));
+  const current = Number(indicator.currentValue.replace(",", "."));
+
+  const increased = current > previous;
+  const decreased = current < previous;
+
+  const changeStyle = increased
+    ? "bg-green-100 text-green-900 dark:bg-green-950/60 dark:text-green-300"
+      : decreased
+    ? "bg-red-100 text-red-900 dark:bg-red-800/60 dark:text-red-300"
+      : "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
+
+  const arrow = increased ? "↑" : decreased ? "↓" : "—";
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-[#1C2D45] md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -53,9 +66,9 @@ export function IndicatorCard({ indicator }: { indicator: Indicator }) {
           </p>
         </div>
 
-        <div className="flex min-h-20 min-w-24 flex-col items-center justify-center rounded-xl bg-green-100 px-3 py-2 text-center text-green-900 dark:bg-green-950/60 dark:text-green-300">
+        <div className={`flex min-h-20 min-w-24 flex-col items-center justify-center rounded-xl px-3 py-2 text-center ${changeStyle}`}>
           <p className="text-xl font-bold tracking-tight">
-            <span aria-hidden="true">↑ </span>
+            <span aria-hidden="true">{arrow} </span>
             {indicator.change}
           </p>
           <p className="mt-1 text-xs font-semibold">{indicator.changeLabel}</p>

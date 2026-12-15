@@ -41,7 +41,7 @@ export const ManagementCard = ({ current = false }: { current?: boolean }) => {
           calendar_month
         </span>
         {current
-          ? "Dados ilustrativos até o momento"
+          ? "Dados oficiais disponíveis sobre a gestão atual."
           : "Período completo: 4 anos"}
       </div>
     </article>
