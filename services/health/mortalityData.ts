@@ -1,0 +1,186 @@
+export interface MortalityData {
+  municipalityCode: string;
+  year: number;
+  deaths: number;
+  source: string;
+  isPreliminary: boolean;
+}
+
+export const mortalityData: MortalityData[] = [
+{
+    municipalityCode: "2917409",
+    year: 2021,
+    deaths: 119,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2919405",
+    year: 2021,
+    deaths: 95,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2921807",
+    year: 2021,
+    deaths: 111,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2905008",
+    year: 2021,
+    deaths: 180,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2908705",
+    year: 2021,
+    deaths: 141,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2917409",
+    year: 2022,
+    deaths: 109,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2919405",
+    year: 2022,
+    deaths: 92,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2921807",
+    year: 2022,
+    deaths: 66,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2905008",
+    year: 2022,
+    deaths: 225,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2908705",
+    year: 2022,
+    deaths: 142,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2917409",
+    year: 2023,
+    deaths: 148,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2919405",
+    year: 2023,
+    deaths: 85,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2921807",
+    year: 2023,
+    deaths: 81,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2905008",
+    year: 2023,
+    deaths: 167,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2908705",
+    year: 2023,
+    deaths: 152,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2917409",
+    year: 2024,
+    deaths: 110,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2919405",
+    year: 2024,
+    deaths: 76,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2921807",
+    year: 2024,
+    deaths: 127,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2905008",
+    year: 2024,
+    deaths: 178,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2908705",
+    year: 2024,
+    deaths: 151,
+    source: "DATASUS - SIM",
+    isPreliminary: false,
+},
+{
+    municipalityCode: "2917409",
+    year: 2025,
+    deaths: 95,
+    source: "DATASUS - SIM",
+    isPreliminary: true,
+},
+{
+    municipalityCode: "2919405",
+    year: 2025,
+    deaths: 101,
+    source: "DATASUS - SIM",
+    isPreliminary: true,
+},
+{
+    municipalityCode: "2921807",
+    year: 2025,
+    deaths: 98,
+    source: "DATASUS - SIM",
+    isPreliminary: true,
+},
+{
+    municipalityCode: "2905008",
+    year: 2025,
+    deaths: 175,
+    source: "DATASUS - SIM",
+    isPreliminary: true,
+},
+{
+    municipalityCode: "2908705",
+    year: 2025,
+    deaths: 139,
+    source: "DATASUS - SIM",
+    isPreliminary: true,
+},
+
+];
