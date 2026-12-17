@@ -5,12 +5,14 @@ import { IndicatorCard } from "./IndicatorCard";
 
 type ManagementComparisonProps = {
   municipalityId: number;
+  municipalityCode: string
 };
 
-export const ManagementComparison = ({
+export const ManagementComparison = async ({
   municipalityId,
+  municipalityCode
 }: ManagementComparisonProps) => {
-  const indicators = getIndicators(municipalityId);
+  const indicators = await getIndicators(municipalityId, municipalityCode);
 
   return (
     <section className="mt-12">
@@ -19,7 +21,7 @@ export const ManagementComparison = ({
           <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Comparativo de Gestões
           </h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600 dark:text-slate-300 md:text-base">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 md:text-base">
             Compare os indicadores municipais e acompanhe os resultados registrados durante as duas últimas gestões. Consulte dados como IDEB, cobertura da atenção básica, abastecimento de água, investimentos em obras públicas e outros indicadores importantes para entender a evolução do município e fiscalizar a administração pública.
           </p>
         </div>

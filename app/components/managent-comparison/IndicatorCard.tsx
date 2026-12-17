@@ -1,16 +1,21 @@
-import { Indicator } from "./governanmentType";
+import { IndicatorType } from "./indicatorType";
 
-export function IndicatorCard({ indicator }: { indicator: Indicator }) {
+export function IndicatorCard({ indicator }: { indicator: IndicatorType }) {
   const previous = Number(indicator.previousValue.replace(",", "."));
   const current = Number(indicator.currentValue.replace(",", "."));
 
   const increased = current > previous;
   const decreased = current < previous;
 
-  const changeStyle = increased
-    ? "bg-green-100 text-green-900 dark:bg-green-950/60 dark:text-green-300"
-      : decreased
-    ? "bg-red-100 text-red-900 dark:bg-red-800/60 dark:text-red-300"
+  const isIncrease = indicator.change.startsWith("+");
+
+  const isPositive = indicator.increaseIsPositive ? isIncrease : !isIncrease;
+
+  const changeStyle =
+    increased || decreased
+      ? isPositive
+        ? "bg-green-100 text-green-900 dark:bg-green-950/60 dark:text-green-300"
+        : "bg-red-100 text-red-900 dark:bg-red-800/60 dark:text-red-300"
       : "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
 
   const arrow = increased ? "↑" : decreased ? "↓" : "—";

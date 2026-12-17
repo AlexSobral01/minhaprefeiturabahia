@@ -1,4 +1,4 @@
-export type Indicator = {
+export type IndicatorType = {
   title: string;
   description: string;
   source: string;
@@ -13,4 +13,5 @@ export type Indicator = {
   previousBar: number;
   currentBar: number;
   barColor: string;
+  increaseIsPositive: boolean;
 };
