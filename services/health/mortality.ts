@@ -1,5 +1,5 @@
 import { getPopulationByYear } from "../population/getPopulationByYear";
-import { mortalityData } from "./mortalityData";
+import { mortalityData } from "../../data/mortalityData";
 
 export function getMortalityData(municipalityCode: string) {
   return mortalityData.filter(
