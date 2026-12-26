@@ -59,6 +59,11 @@ export const ManagementComparison = async ({
             anos escolares e dos anos finais escolares e calculamos a média
             com os resultados disponíveis em cada gestão.
           </p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Na saúde, utilizamos os dados do Ministério da Saúde sobre a
+            cobertura potencial da Atenção Primária à Saúde (APS) e
+            calculamos a média dos resultados disponíveis em cada gestão.
+          </p>
         </div>
       </aside>
 
