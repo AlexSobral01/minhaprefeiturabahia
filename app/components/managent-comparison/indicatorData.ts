@@ -1,7 +1,7 @@
 
 import { IndicatorType } from "./indicatorType";
 import { idebData } from "@/data/ideb";
-import { getManagementMortality } from "@/services/health/mortality";
+import { apsData } from "@/data/health/apsData";
 
 export const getIndicators = async (
   municipalityId: number,
@@ -46,40 +46,60 @@ export const getIndicators = async (
   }
 
   // HEALTH
-  const [previousHealth, currentHealth] = await Promise.all([
-    getManagementMortality(municipalityCode, 2021, 2024),
-    getManagementMortality(municipalityCode, 2025, 2028),
-  ]);
+  const healthData = Object.values(apsData)
+    .flat()
+    .filter((item) => item.municipalityCode === municipalityCode);
 
-  if (
-    previousHealth.rate !== null &&
-    currentHealth.rate !== null
-  ) {
-    const previous = previousHealth.rate;
-    const current = currentHealth.rate;
+  const previousData = healthData.filter(
+    (item) => item.year >= 2021 && item.year <= 2024,
+  );
+
+  const currentData = healthData.filter(
+    (item) => item.year >= 2025 && item.year <= 2028,
+  );
+
+  const calculateAverage = (
+    data: typeof healthData,
+  ) => {
+    const totalMonths = data.reduce(
+      (total, item) => total + (item.year === 2026 ? 9 : 12),
+      0,
+    );
+
+    if (totalMonths === 0) return null;
+
+    const totalCoverage = data.reduce(
+      (total, item) =>
+        total + item.coverage * (item.year === 2026 ? 9 : 12),
+      0,
+    );
+
+    return totalCoverage / totalMonths;
+  };
+
+  const previous = calculateAverage(previousData);
+  const current = calculateAverage(currentData);
+
+  if (previous !== null && current !== null) {
     const difference = current - previous;
     const maxRate = Math.max(previous, current);
 
     indicators.push({
       title: "Saúde",
-      description: "Comparação da taxa de mortalidade entre as gestões.",
-      source: "DATASUS",
+      description: "Comparação da cobertura potencial da Atenção Primária à Saúde entre as gestões.",
+      source: "SAPS",
       icon: "Ecg_Heart",
       color: "text-red-700",
       iconBackground: "bg-red-100",
       previousValue: formatScore(previous),
       currentValue: formatScore(current),
-      metric: "Taxa de mortalidade por 100 mil habitantes",
+      metric: "Cobertura potencial da APS",
       change: `${difference > 0 ? "+" : ""}${formatScore(difference)}`,
-      changeLabel: "por 100 mil hab.",
-      previousBar: maxRate > 0
-        ? Math.round((previous / maxRate) * 100)
-        : 0,
-      currentBar: maxRate > 0
-        ? Math.round((current / maxRate) * 100)
-        : 0,
+      changeLabel: "pontos percentuais",
+      previousBar: Math.round((previous / maxRate) * 100),
+      currentBar: Math.round((current / maxRate) * 100),
       barColor: "bg-red-700",
-      increaseIsPositive: false,
+      increaseIsPositive: true,
     });
   }
 
