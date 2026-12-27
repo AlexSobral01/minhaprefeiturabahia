@@ -1,8 +1,8 @@
 import { IndicatorType } from "./indicatorType";
 
 export function IndicatorCard({ indicator }: { indicator: IndicatorType }) {
-  const previous = Number(indicator.previousValue.replace(",", "."));
-  const current = Number(indicator.currentValue.replace(",", "."));
+  const previous = Number(indicator.previousValue.replace(",", ".").replace("%", ""));
+  const current = Number(indicator.currentValue.replace(",", ".").replace("%", ""));
 
   const increased = current > previous;
   const decreased = current < previous;

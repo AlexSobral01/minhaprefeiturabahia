@@ -2,6 +2,7 @@
 import { IndicatorType } from "./indicatorType";
 import { idebData } from "@/data/ideb";
 import { apsData } from "@/data/health/apsData";
+import { waterQualityData } from "@/data/waterQualityData";
 
 export const getIndicators = async (
   municipalityId: number,
@@ -86,7 +87,7 @@ export const getIndicators = async (
 
     indicators.push({
       title: "Saúde",
-      description: "Comparação da cobertura potencial da Atenção Primária à Saúde entre as gestões.",
+      description: "Cobertura potencial da Atenção Primária à Saúde.",
       source: "SAPS",
       icon: "Ecg_Heart",
       color: "text-red-700",
@@ -95,7 +96,7 @@ export const getIndicators = async (
       currentValue: formatScore(current),
       metric: "Cobertura potencial da APS",
       change: `${difference > 0 ? "+" : ""}${formatScore(difference)}`,
-      changeLabel: "pontos percentuais",
+      changeLabel: "pontos",
       previousBar: Math.round((previous / maxRate) * 100),
       currentBar: Math.round((current / maxRate) * 100),
       barColor: "bg-red-700",
@@ -103,5 +104,85 @@ export const getIndicators = async (
     });
   }
 
+    // SANITATION
+  const waterData = Object.values(waterQualityData)
+    .flat()
+    .filter((item) => item.municipalityCode === municipalityCode);
+
+  const previousWaterData = waterData.filter(
+    (item) => item.year >= 2021 && item.year <= 2024,
+  );
+
+  const currentWaterData = waterData.filter(
+    (item) => item.year >= 2025 && item.year <= 2028,
+  );
+
+  const calculateApprovalRate = (
+    data: typeof waterData,
+  ) => {
+    const completeSamples = data.reduce(
+      (total, item) => total + item.completeSamples,
+      0,
+    );
+
+    const approvedSamples = data.reduce(
+      (total, item) => total + item.approvedSamples,
+      0,
+    );
+
+    if (completeSamples === 0) return null;
+
+    return (approvedSamples / completeSamples) * 100;
+  };
+
+  const previousWater = calculateApprovalRate(previousWaterData);
+  const currentWater = calculateApprovalRate(currentWaterData);
+
+if (previousWater !== null || currentWater !== null) {
+  const difference =
+    previousWater !== null && currentWater !== null
+      ? currentWater - previousWater
+      : null;
+
+  const maxRate = Math.max(
+    previousWater ?? 0,
+    currentWater ?? 0,
+  );
+
+  indicators.push({
+    title: "Saneamento Básico",
+    description: "Qualidade da água nas amostras coletadas.",
+    source: "SISAGUA",
+    icon: "water_drop",
+    color: "text-green-700",
+    iconBackground: "bg-green-100",
+    previousValue:
+      previousWater !== null
+        ? `${formatScore(previousWater)}%`
+        : "Indisponível",
+    currentValue:
+      currentWater !== null
+        ? `${formatScore(currentWater)}%`
+        : "-",
+    metric: "Amostras dentro dos limites analisados",
+    change:
+      difference !== null
+        ? `${difference > 0 ? " +" : ""}${formatScore(difference)}%`
+        : "",
+    changeLabel: difference !== null ? "pontos" : "",
+    previousBar:
+      previousWater !== null && maxRate > 0
+        ? Math.round((previousWater / maxRate) * 100)
+        : 0,
+    currentBar:
+      currentWater !== null && maxRate > 0
+        ? Math.round((currentWater / maxRate) * 100)
+        : 0,
+    barColor: "bg-green-700",
+    increaseIsPositive: false,
+  });
+}
+
   return indicators;
 };
+
